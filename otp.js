@@ -117,5 +117,5 @@ function changeNumber() {
 
 // Function to go to the login page
 function goToLogin() {
-  window.location.href = "Login.html";
+  window.location.href = "index.html";
 }
