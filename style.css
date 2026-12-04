@@ -1,0 +1,725 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #F8F9FA; /* Soft Alabaster */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.container {
+  background-color: #FFFFFF; /* Pure White */
+  border-radius: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  width: 850px;
+  max-width: 100%;
+  min-height: 640px;
+
+  /* While the red card is flowing to the other page */
+  &.leaving {
+    pointer-events: none;
+
+    .sign-in,
+    .sign-up {
+      opacity: 0;
+    }
+  }
+
+  form {
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    height: 100%;
+    text-align: center;
+
+    h1 {
+      color: #212529; /* Charcoal Slate */
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.sub-text {
+  color: #6C757D; /* Muted Gray */
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.input-box {
+  width: 100%;
+  margin: 6px 0;
+  text-align: left;
+  position: relative;
+
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DEE2E6; /* Light Silver */
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+    background-color: #FFFFFF;
+    color: #212529;
+
+    &::placeholder {
+      color: #6C757D;
+    }
+
+    &:focus {
+      border-color: #D32F2F;
+    }
+  }
+}
+
+.pass-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-right: 42px;
+  }
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  color: #6C757D;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    color: #212529;
+  }
+}
+
+.error {
+  color: #B71C1C; /* Deep Ruby */
+  font-size: 11px;
+  margin-top: 3px;
+  display: block;
+}
+
+.options {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #6C757D;
+  margin: 10px 0 14px 0;
+}
+
+.gray-link {
+  color: #6C757D;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.teal-link {
+  color: #00796B; /* Medical Teal */
+  font-weight: bold;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Custom Checkbox Styling */
+.remember-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #212529;
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #DEE2E6;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:checked {
+      background-color: #D32F2F;
+      border-color: #D32F2F;
+
+      &::after {
+        content: "✓";
+        color: #FFFFFF;
+        font-size: 11px;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #D32F2F; /* Crimson Red */
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #B71C1C; /* Deep Ruby */
+  }
+}
+
+.line-text {
+  width: 100%;
+  margin: 18px 0;
+  border-bottom: 1px solid #DEE2E6;
+  line-height: 0.1em;
+
+  span {
+    background: #FFFFFF;
+    padding: 0 12px;
+    color: #6C757D;
+    font-size: 12px;
+  }
+}
+
+.otp-btn {
+  width: 100%;
+  padding: 11px;
+  background-color: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #212529;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:hover {
+    background-color: #F8F9FA;
+  }
+}
+
+/* Sign In and Sign Up forms */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sign-in {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+  animation: fadeIn 0.8s ease;
+
+  .container.active & {
+    transform: translateX(100%);
+  }
+}
+
+.sign-up {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+
+  .container.active & {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: move 0.6s;
+  }
+
+  /* Sign Up page opens already on the right, so no slide animation */
+  .container.static & {
+    animation: fadeIn 0.8s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flowLeft {
+  0% {
+    border-radius: 20px;
+  }
+  35% {
+    border-radius: 170px 20px 20px 170px / 50% 20px 20px 50%;
+  }
+  70% {
+    border-radius: 90px 20px 20px 90px / 50% 20px 20px 50%;
+  }
+  100% {
+    border-radius: 20px;
+  }
+}
+
+@keyframes flowRight {
+  0% {
+    border-radius: 20px;
+  }
+  35% {
+    border-radius: 20px 170px 170px 20px / 20px 50% 50% 20px;
+  }
+  70% {
+    border-radius: 20px 90px 90px 20px / 20px 50% 50% 20px;
+  }
+  100% {
+    border-radius: 20px;
+  }
+}
+
+@keyframes move {
+  0%, 49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%, 100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+/* Sliding red panel */
+.toggle-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: all 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  border-radius: 20px;
+  z-index: 1000;
+
+  .container.active & {
+    transform: translateX(-100%);
+  }
+
+  /* Red card flowing to the left (going to Sign Up) */
+  .container.leaving.active & {
+    animation: flowLeft 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Red card flowing to the right (going to Sign In) */
+  .container.leaving:not(.active) & {
+    animation: flowRight 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+.toggle {
+  background-color: #D32F2F; /* Crimson Red */
+  color: #FFFFFF;
+  height: 100%;
+  position: relative;
+  left: -100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: all 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+
+  .container.active & {
+    transform: translateX(50%);
+  }
+}
+
+.toggle-panel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 30px;
+  text-align: center;
+  top: 0;
+  transform: translateX(0);
+  transition: all 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.3px;
+    margin: 20px 0;
+  }
+}
+
+.toggle-left {
+  transform: translateX(-200%);
+
+  .container.active & {
+    transform: translateX(0);
+  }
+}
+
+.toggle-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+.ghost-btn {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 10px;
+  padding: 10px 45px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #B71C1C; /* Deep Ruby */
+  }
+}
+
+/* Welcome box shown after sign in / sign up */
+.welcome-box {
+  display: none;
+  background-color: #FFFFFF;
+  width: 400px;
+  max-width: 100%;
+  padding: 40px 32px;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  text-align: center;
+
+  h2 {
+    color: #212529;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #6C757D;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+}
+
+.top-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #D32F2F;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+/* Email suggestion list (shows saved emails while typing) */
+.suggest-box {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 4px;
+  background-color: #212529; /* Charcoal Slate */
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  padding: 6px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 50;
+
+  div {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #D32F2F; /* Crimson Red */
+    }
+  }
+}
+
+/* ---------- Forgot Password page ---------- */
+
+/* Light gray email box */
+.soft-input {
+  input {
+    background-color: #F8F9FA;
+  }
+}
+
+/* "Reset with Mobile OTP" link */
+.mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #00796B; /* Medical Teal */
+  font-size: 15px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Red panel with the faded drop in the background (all pages) */
+.red-panel {
+  background-image: linear-gradient(160deg, #D32F2F 0%, #B71C1C 100%);
+
+  .toggle-panel {
+    h1,
+    p,
+    .ghost-btn,
+    .panel-icon {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}
+
+.panel-icon {
+  margin-bottom: 18px;
+}
+
+.watermark {
+  position: absolute;
+  right: -30px;
+  bottom: 30px;
+  width: 270px;
+  z-index: 0;
+}
+
+.panel-note {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* ---------- OTP page ---------- */
+
+/* 6 OTP boxes */
+.otp-inputs {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 8px 0;
+
+  input {
+    width: 100%;
+    padding: 14px 0;
+    border: 1px solid #DEE2E6;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    background-color: #F8F9FA;
+    color: #212529;
+
+    &:focus {
+      border-color: #D32F2F;
+    }
+  }
+}
+
+/* ---------- Mobile screens ---------- */
+
+/* Red water that fills the card when leaving a page and drains when a page opens */
+@keyframes drain {
+  from {
+    height: 100%;
+    border-radius: 0 0 50% 50% / 0 0 70px 70px;
+  }
+  to {
+    height: 240px;
+    border-radius: 0 0 28px 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  /* Stack everything: red banner on top, form below */
+  .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 440px;
+    min-height: 0;
+    border-radius: 24px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 240px;
+      background-image: linear-gradient(160deg, #D32F2F 0%, #B71C1C 100%);
+      border-radius: 0 0 28px 28px;
+      z-index: 900;
+      pointer-events: none;
+      animation: drain 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+      transition: height 0.9s cubic-bezier(0.65, 0, 0.35, 1), border-radius 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    &.leaving::after {
+      height: 100%;
+      border-radius: 0 0 50% 50% / 0 0 70px 70px;
+    }
+
+    form {
+      height: auto;
+      padding: 24px 22px 30px;
+    }
+  }
+
+  /* No left/right sliding on phones */
+  .container.active .toggle-container,
+  .container.active .toggle,
+  .container.active .sign-in,
+  .container.active .sign-up,
+  .container.active .toggle-left {
+    transform: none;
+  }
+
+  .container.leaving.active .toggle-container,
+  .container.leaving:not(.active) .toggle-container {
+    animation: none;
+  }
+
+  .form-container {
+    position: relative;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .input-box {
+    input {
+      font-size: 16px;
+    }
+  }
+
+  /* Red banner on top */
+  .toggle-container {
+    order: -1;
+    position: relative;
+    left: 0;
+    width: 100%;
+    height: 240px;
+    flex-shrink: 0;
+    border-radius: 0 0 28px 28px;
+  }
+
+  /* The red color comes from the water layer behind, so the banner blends in */
+  .toggle.red-panel {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: none;
+  }
+
+  .toggle-panel {
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 100%;
+    padding: 0 24px;
+    transform: none;
+
+    h1 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 18px;
+      margin: 8px 0 14px 0;
+    }
+  }
+
+  /* Sign Up page shows "Welcome Back!", the other pages show the right-side text */
+  .container.active .toggle-right {
+    display: none;
+  }
+
+  .container:not(.active) .toggle-left {
+    display: none;
+  }
+
+  /* Smaller banner: no drop picture or bottom note */
+  .watermark,
+  .panel-note {
+    display: none;
+  }
+
+  .panel-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+  }
+
+  .ghost-btn {
+    padding: 9px 36px;
+  }
+}
