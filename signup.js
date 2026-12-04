@@ -120,7 +120,7 @@ function checkSignup(event) {
 
 // Function to go to the login page
 function goToLogin() {
-  window.location.href = "Login.html";
+  window.location.href = "index.html";
 }
 
 // ---------- Red card flows back to the Sign In page ----------
@@ -132,7 +132,7 @@ function goToSignIn() {
 
   // open the Sign In page when the animation is finished
   setTimeout(function () {
-    window.location.href = "Login.html";
+    window.location.href = "index.html";
   }, 900);
 }
 
